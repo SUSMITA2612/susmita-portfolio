@@ -1,4 +1,4 @@
-✨ Susmita Mandal — Portfolio
+✨ #Susmita Mandal — Portfolio
 
 A sleek, animated, single-page developer portfolio built with pure HTML, CSS and JavaScript. No frameworks, no build step. 🚀
 
