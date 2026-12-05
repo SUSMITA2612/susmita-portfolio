@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Susmita Mandal Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a technical lab-notebook page. One wide column, a mono margin rail for labels, projects written like run reports. */
+:root{
+  --bg:#f3f5f2; --surface:#ffffff; --ink:#13201b; --muted:#56635d; --line:#d5dcd6; --accent:#0f6b57; --signal:#d9531e;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif; --body:'Figtree','Segoe UI',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1714; --surface:#16211d; --ink:#e8efeb; --muted:#9baba3; --line:#2a3832; --accent:#4fd1ae; --signal:#ff8a57; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1714; --surface:#16211d; --ink:#e8efeb; --muted:#9baba3; --line:#2a3832; --accent:#4fd1ae; --signal:#ff8a57; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:56px}
+.nav .name{font:700 17px var(--display);text-decoration:none}
+.nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font:500 13px var(--mono)}
+.nav ul a{text-decoration:none;color:var(--muted)}
+.nav ul a:hover{color:var(--accent)}
+@media (max-width:560px){.nav ul li:nth-child(n+4){display:none}}
+</style>
+<style>
+/* hero */
+.hero{padding:72px 0 56px}
+.tag{font:500 13px var(--mono);color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--signal);display:inline-block;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:clamp(40px,7.2vw,84px);line-height:1.02;font-weight:700;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{max-width:56ch;color:var(--muted);font-size:19px;margin:26px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{font:500 14px var(--mono);padding:11px 18px;border-radius:6px;text-decoration:none;border:1px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.main:hover{background:var(--accent);color:var(--bg)}
+.loop{margin-top:52px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:18px 20px}
+.loop .cap{font:400 12px var(--mono);color:var(--muted);margin-bottom:14px}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;font:500 13px var(--mono)}
+.steps span.s{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.steps span.s:nth-child(1){animation:lit 8s infinite 0s}
+.steps span.s:nth-child(3){animation:lit 8s infinite 2s}
+.steps span.s:nth-child(5){animation:lit 8s infinite 4s}
+.steps span.s:nth-child(7){animation:lit 8s infinite 6s}
+.steps .a{color:var(--muted)}
+@keyframes lit{0%,24%{border-color:var(--accent);color:var(--accent)}25%,100%{border-color:var(--line);color:var(--ink)}}
+</style>
+<style>
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+.sec{display:grid;grid-template-columns:150px 1fr;gap:28px}
+.rail{font:500 13px var(--mono);color:var(--muted);padding-top:8px}
+.rail b{display:block;color:var(--accent);font-weight:500}
+@media (max-width:760px){.sec{grid-template-columns:1fr;gap:10px}}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
+.proj{padding:26px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+.proj h3{font-size:24px;font-weight:700}
+.proj .kind{font:400 13px var(--mono);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chips span{font:400 12px var(--mono);padding:3px 9px;border-radius:4px;background:var(--surface);border:1px solid var(--line)}
+.proj ul,.plain{margin:6px 0 0;padding-left:20px}
+.proj li,.plain li{margin:6px 0;max-width:68ch}
+.proj .ln{display:inline-block;margin-top:10px;font:500 13px var(--mono);color:var(--accent)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.skills div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.skills h3{font-size:15px;font-family:var(--mono);font-weight:500;color:var(--accent);margin-bottom:10px;letter-spacing:0}
+.skills p{margin:0;font-size:16px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.row strong{font-weight:600}
+.row small{font:400 13px var(--mono);color:var(--muted)}
+.block{margin-bottom:30px}
+.edu{display:grid;grid-template-columns:1fr auto;gap:6px 20px;max-width:620px}
+.edu .m{font:400 14px var(--mono);color:var(--muted);text-align:right}
+.contact a.big{font:700 clamp(22px,4.4vw,40px) var(--display);text-decoration:none;border-bottom:2px solid var(--signal);word-break:break-all}
+.contact a.big:hover{color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;font:500 14px var(--mono)}
+footer{padding:28px 0 48px;border-top:1px solid var(--line);font:400 12px var(--mono);color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="name" href="#top">Susmita Mandal</a>
+    <ul>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#background">background</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+  <div class="hero">
+    <div class="tag"><i></i>B.Tech CSE, Delhi Technological University, 2027</div>
+    <h1>I build <em>LLM agents</em> and the backends behind them.</h1>
+    <p class="lede">Software engineering student focused on tool-using agents, retrieval and evaluation. I care about outputs you can measure, so every project here ships with an eval harness or tests.</p>
+    <div class="cta">
+      <a class="btn main" href="#projects">See projects</a>
+      <a class="btn" href="https://github.com/SUSMITA2612">GitHub</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <div class="loop" aria-label="How my agents work">
+      <div class="cap">// the loop behind DocAgent and ProcessGraph</div>
+      <div class="steps">
+        <span class="s">prompt</span><span class="a">→</span>
+        <span class="s">tool call</span><span class="a">→</span>
+        <span class="s">structured output</span><span class="a">→</span>
+        <span class="s">eval + review</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="sec">
+      <div class="rail"><b>01</b>Projects</div>
+      <div>
+        <h2>Things I've built</h2>
+
+        <article class="proj">
+          <div class="top"><h3>DocAgent</h3><span class="kind">LLM agent · structured extraction</span></div>
+          <div class="chips"><span>Python</span><span>Pydantic AI</span><span>FastAPI</span><span>PostgreSQL</span><span>pytest</span></div>
+          <ul>
+            <li>Built an LLM agent that uses tool calling and Pydantic structured outputs to extract and classify steps, roles and decision rules from business SOPs, with scoped tool access and bounded retries.</li>
+            <li>Built a labelled eval set with field-level scorers, compared prompts and models, ran error analysis and added confidence calibration to improve output quality. Served through FastAPI with pytest tests.</li>
+          </ul>
+          <!-- To add a repo link, replace the href below and remove the comment markers around the link. -->
+          <!-- <a class="ln" href="https://github.com/SUSMITA2612/REPO-NAME">View on GitHub →</a> -->
+        </article>
+
+        <article class="proj">
+          <div class="top"><h3>ProcessGraph</h3><span class="kind">RAG · knowledge graph</span></div>
+          <div class="chips"><span>Python</span><span>LangGraph</span><span>Neo4j</span><span>Cypher</span><span>PostgreSQL</span></div>
+          <ul>
+            <li>Built a LangGraph RAG pipeline over process workbooks that returns cited answers and links extracted steps into a Neo4j knowledge graph queried with Cypher.</li>
+            <li>Added an LLM-as-judge eval harness to track correctness and groundedness across prompt and model changes, with a review step to approve or reject outputs.</li>
+          </ul>
+        </article>
+
+        <article class="proj">
+          <div class="top"><h3>AceDeploy</h3><span class="kind">Full-stack · cloud provisioning</span></div>
+          <div class="chips"><span>NestJS</span><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>Docker</span><span>GitHub Actions</span></div>
+          <ul>
+            <li>Built a self-service portal for multi-region provisioning of compute, Kubernetes and GPU instances, with JWT auth, role-based guards, validated DTOs and Swagger docs.</li>
+            <li>Containerised with Docker Compose and added Jest tests and a GitHub Actions CI pipeline for repeatable builds.</li>
+          </ul>
+        </article>
+
+        <article class="proj">
+          <div class="top"><h3>Saksham</h3><span class="kind">Smart India Hackathon 2025 · Grand Finale</span></div>
+          <div class="chips"><span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>PWA</span><span>REST APIs</span></div>
+          <ul>
+            <li>Built a centralised web and mobile platform for real-time monitoring, verification and management of disaster-management training activities.</li>
+            <li>Part of a team selected among the top 5 at the SIH 2025 Grand Finale, solving a real-world problem for disaster-management training.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec">
+      <div class="rail"><b>02</b>Skills</div>
+      <div>
+        <h2>What I work with</h2>
+        <div class="skills">
+          <div><h3>LLMs &amp; AI</h3><p>LLM agents, tool calling, structured outputs, prompting, RAG, LLM evals, LLM-as-judge, Pydantic AI, LangGraph</p></div>
+          <div><h3>Backend &amp; data</h3><p>Python, FastAPI, REST APIs, SQL (PostgreSQL), Neo4j and Cypher, BigQuery, Node.js, Express.js, NestJS</p></div>
+          <div><h3>Tools</h3><p>Docker, GitHub Actions, Git, GitHub, pytest, Jest</p></div>
+          <div><h3>Languages</h3><p>Python, JavaScript, TypeScript, Java, C, C++, plus data structures and algorithms</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="background">
+    <div class="sec">
+      <div class="rail"><b>03</b>Background</div>
+      <div>
+        <h2>Experience and education</h2>
+
+        <div class="block">
+          <div class="row"><strong>Cyber Security Intern, CDAC Noida</strong><small>Jul 2024 – Aug 2024</small></div>
+          <ul class="plain">
+            <li>Virtual internship (Cyber Gyan) covering network security, ethical hacking, vulnerability assessment and secure communication.</li>
+            <li>Hands-on exercises in reconnaissance, vulnerability identification and risk analysis.</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <div class="row"><strong>Member, Web Development Team, SKILLOP</strong></div>
+          <ul class="plain">
+            <li>Built responsive web applications with other developers, and took part in debugging, testing and feature work.</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <div class="row"><strong>Achievements</strong></div>
+          <ul class="plain">
+            <li>Smart India Hackathon 2025 Grand Finale, top 5 team.</li>
+            <li>JEE Mains 2023, top 3.6% of over one million candidates.</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <div class="row"><strong>Education</strong></div>
+          <div class="edu" style="margin-top:8px">
+            <span>B.Tech CSE, Delhi Technological University</span><span class="m">2023–2027 · 8.3 CGPA</span>
+            <span>CBSE Class XII</span><span class="m">2021 · 90.4%</span>
+            <span>CBSE Class X</span><span class="m">2019 · 92.6%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="sec">
+      <div class="rail"><b>04</b>Contact</div>
+      <div>
+        <h2>Let's talk</h2>
+        <p style="color:var(--muted);max-width:52ch;margin:0 0 20px">I'm looking for software and AI engineering internships. The fastest way to reach me is email.</p>
+        <a class="big" href="mailto:susmitam123456789@gmail.com">susmitam123456789@gmail.com</a>
+        <div class="links">
+          <a href="https://github.com/SUSMITA2612">GitHub</a>
+          <!-- To add LinkedIn, put your profile URL here: <a href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a> -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">Susmita Mandal · Delhi, India</div>
+</footer>
+
+</body>
+</html>
