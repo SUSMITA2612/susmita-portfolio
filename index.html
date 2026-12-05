@@ -2,258 +2,324 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Susmita Mandal Portfolio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Susmita Mandal — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a technical lab-notebook page. One wide column, a mono margin rail for labels, projects written like run reports. */
-:root{
-  --bg:#f3f5f2; --surface:#ffffff; --ink:#13201b; --muted:#56635d; --line:#d5dcd6; --accent:#0f6b57; --signal:#d9531e;
-  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif; --body:'Figtree','Segoe UI',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1714; --surface:#16211d; --ink:#e8efeb; --muted:#9baba3; --line:#2a3832; --accent:#4fd1ae; --signal:#ff8a57; color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1714; --surface:#16211d; --ink:#e8efeb; --muted:#9baba3; --line:#2a3832; --accent:#4fd1ae; --signal:#ff8a57; color-scheme:dark}
-*{box-sizing:border-box}
+:root{--bg:#050507;--bg2:#0c0c12;--ink:#f2f2f7;--mut:#8b8b9c;--line:#1d1d28;--a:#8b5cf6;--b:#22d3ee;--grad:linear-gradient(110deg,var(--a),var(--b))}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.02em}
-a{color:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
-.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.mono{font-family:'JetBrains Mono',monospace}
+a{color:inherit;text-decoration:none}
+body.nomotion *{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<style>
-/* nav */
-.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:56px}
-.nav .name{font:700 17px var(--display);text-decoration:none}
-.nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font:500 13px var(--mono)}
-.nav ul a{text-decoration:none;color:var(--muted)}
-.nav ul a:hover{color:var(--accent)}
-@media (max-width:560px){.nav ul li:nth-child(n+4){display:none}}
-</style>
-<style>
-/* hero */
-.hero{padding:72px 0 56px}
-.tag{font:500 13px var(--mono);color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:22px}
-.tag i{width:8px;height:8px;border-radius:50%;background:var(--signal);display:inline-block;animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.35}}
-.hero h1{font-size:clamp(40px,7.2vw,84px);line-height:1.02;font-weight:700;max-width:14ch}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.lede{max-width:56ch;color:var(--muted);font-size:19px;margin:26px 0 0}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{font:500 14px var(--mono);padding:11px 18px;border-radius:6px;text-decoration:none;border:1px solid var(--ink)}
-.btn.main{background:var(--ink);color:var(--bg)}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.main:hover{background:var(--accent);color:var(--bg)}
-.loop{margin-top:52px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:18px 20px}
-.loop .cap{font:400 12px var(--mono);color:var(--muted);margin-bottom:14px}
-.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;font:500 13px var(--mono)}
-.steps span.s{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
-.steps span.s:nth-child(1){animation:lit 8s infinite 0s}
-.steps span.s:nth-child(3){animation:lit 8s infinite 2s}
-.steps span.s:nth-child(5){animation:lit 8s infinite 4s}
-.steps span.s:nth-child(7){animation:lit 8s infinite 6s}
-.steps .a{color:var(--muted)}
-@keyframes lit{0%,24%{border-color:var(--accent);color:var(--accent)}25%,100%{border-color:var(--line);color:var(--ink)}}
-</style>
-<style>
-/* sections */
-section{padding:56px 0;border-top:1px solid var(--line)}
-.sec{display:grid;grid-template-columns:150px 1fr;gap:28px}
-.rail{font:500 13px var(--mono);color:var(--muted);padding-top:8px}
-.rail b{display:block;color:var(--accent);font-weight:500}
-@media (max-width:760px){.sec{grid-template-columns:1fr;gap:10px}}
-h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
-.proj{padding:26px 0;border-top:1px solid var(--line)}
-.proj:first-of-type{border-top:0;padding-top:0}
-.proj .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
-.proj h3{font-size:24px;font-weight:700}
-.proj .kind{font:400 13px var(--mono);color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-.chips span{font:400 12px var(--mono);padding:3px 9px;border-radius:4px;background:var(--surface);border:1px solid var(--line)}
-.proj ul,.plain{margin:6px 0 0;padding-left:20px}
-.proj li,.plain li{margin:6px 0;max-width:68ch}
-.proj .ln{display:inline-block;margin-top:10px;font:500 13px var(--mono);color:var(--accent)}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.skills div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
-.skills h3{font-size:15px;font-family:var(--mono);font-weight:500;color:var(--accent);margin-bottom:10px;letter-spacing:0}
-.skills p{margin:0;font-size:16px}
-.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
-.row strong{font-weight:600}
-.row small{font:400 13px var(--mono);color:var(--muted)}
-.block{margin-bottom:30px}
-.edu{display:grid;grid-template-columns:1fr auto;gap:6px 20px;max-width:620px}
-.edu .m{font:400 14px var(--mono);color:var(--muted);text-align:right}
-.contact a.big{font:700 clamp(22px,4.4vw,40px) var(--display);text-decoration:none;border-bottom:2px solid var(--signal);word-break:break-all}
-.contact a.big:hover{color:var(--accent)}
-.links{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;font:500 14px var(--mono)}
-footer{padding:28px 0 48px;border-top:1px solid var(--line);font:400 12px var(--mono);color:var(--muted)}
 </style>
 </head>
 <body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
+<a href="#main" class="skip">Skip to content</a>
 
+<style>
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
+#glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.16),transparent 65%);pointer-events:none;z-index:0;transition:transform .12s ease-out}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+header.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,4vw,48px);backdrop-filter:blur(14px);background:linear-gradient(#050507cc,#05050700)}
+.logo{font-weight:700;font-size:18px}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav nav{display:flex;gap:26px;font-size:14px;color:var(--mut)}
+.nav nav a:hover{color:var(--ink)}
+.navr{display:flex;gap:10px;align-items:center}
+.pill{border:1px solid var(--line);background:#0c0c12aa;color:var(--mut);font:500 12px 'JetBrains Mono',monospace;padding:7px 12px;border-radius:99px;cursor:pointer;transition:.2s}
+.pill:hover{color:var(--ink);border-color:#3a3a50}
+@media(max-width:760px){.nav nav{display:none}}
+main{position:relative;z-index:1}
+section{padding:110px clamp(18px,6vw,90px);max-width:1200px;margin:0 auto}
+.label{font:500 12px 'JetBrains Mono',monospace;color:var(--b);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;display:flex;gap:12px;align-items:center}
+.label::after{content:"";height:1px;width:60px;background:var(--line)}
+h2{font-size:clamp(30px,4.6vw,52px);line-height:1.1;margin-bottom:38px;max-width:820px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+</style>
 <header class="nav">
-  <div class="wrap">
-    <a class="name" href="#top">Susmita Mandal</a>
-    <ul>
-      <li><a href="#projects">projects</a></li>
-      <li><a href="#skills">skills</a></li>
-      <li><a href="#background">background</a></li>
-      <li><a href="#contact">contact</a></li>
-    </ul>
-  </div>
+  <a href="#top" class="logo disp">SM<span>.</span></a>
+  <nav><a href="#about">About</a><a href="#work">Work</a><a href="#stack">Stack</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
+  <div class="navr"><button class="pill" id="motion" aria-pressed="false">MOTION ON</button></div>
 </header>
 
-<main id="top">
-<div class="wrap">
-
-  <div class="hero">
-    <div class="tag"><i></i>B.Tech CSE, Delhi Technological University, 2027</div>
-    <h1>I build <em>LLM agents</em> and the backends behind them.</h1>
-    <p class="lede">Software engineering student focused on tool-using agents, retrieval and evaluation. I care about outputs you can measure, so every project here ships with an eval harness or tests.</p>
-    <div class="cta">
-      <a class="btn main" href="#projects">See projects</a>
-      <a class="btn" href="https://github.com/SUSMITA2612">GitHub</a>
-      <a class="btn" href="#contact">Get in touch</a>
-    </div>
-    <div class="loop" aria-label="How my agents work">
-      <div class="cap">// the loop behind DocAgent and ProcessGraph</div>
-      <div class="steps">
-        <span class="s">prompt</span><span class="a">→</span>
-        <span class="s">tool call</span><span class="a">→</span>
-        <span class="s">structured output</span><span class="a">→</span>
-        <span class="s">eval + review</span>
-      </div>
-    </div>
+<main id="main">
+<section id="top" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:130px">
+  <div class="mono" style="color:var(--mut);font-size:13px;margin-bottom:22px">Hello, I'm</div>
+  <h1 class="hero-name">Susmita<br><span class="g">Mandal</span></h1>
+  <div class="persp" role="tablist" aria-label="Choose a perspective">
+    <span class="mono" style="font-size:12px;color:var(--mut)">CHOOSE A PERSPECTIVE →</span>
+    <button class="ptab on" data-p="sde" role="tab">Software Engineer</button>
+    <button class="ptab" data-p="ml" role="tab">ML / AI Engineer</button>
   </div>
+  <p class="tagline" id="tagline"></p>
+  <div class="stats">
+    <div class="stat"><b class="cnt" data-to="8.3" data-dec="1">0</b><span>CGPA · B.Tech CSE, DTU</span></div>
+    <div class="stat"><b>Top <i class="cnt" data-to="5">0</i></b><span>teams · SIH 2025 Grand Finale</span></div>
+    <div class="stat"><b>Top <i class="cnt" data-to="3.6" data-dec="1">0</i>%</b><span>of 1M+ candidates · JEE Mains 2023</span></div>
+  </div>
+  <div class="scrollcue mono">SCROLL TO DISCOVER<i></i></div>
+</section>
+<style>
+.hero-name{font-size:clamp(58px,13vw,172px);line-height:.92;font-weight:700}
 
-  <section id="projects">
-    <div class="sec">
-      <div class="rail"><b>01</b>Projects</div>
-      <div>
-        <h2>Things I've built</h2>
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.persp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:34px 0 18px}
+.ptab{font:500 14px 'Space Grotesk',sans-serif;background:transparent;color:var(--mut);border:1px solid var(--line);padding:9px 18px;border-radius:99px;cursor:pointer;transition:.25s}
+.ptab:hover{color:var(--ink)}
+.ptab.on{background:var(--grad);color:#050507;border-color:transparent}
+.tagline{font-size:clamp(18px,2.2vw,26px);color:#c9c9d8;max-width:760px;min-height:3.4em;transition:opacity .3s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:46px;max-width:860px}
+.stat{border-left:2px solid var(--line);padding:4px 0 4px 18px}
+.stat b{display:block;font:700 clamp(36px,5vw,54px)/1 'Space Grotesk',sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat i{font-style:normal}
+.stat span{font-size:13px;color:var(--mut)}
+.scrollcue{position:absolute;bottom:34px;left:clamp(18px,6vw,90px);font-size:11px;color:var(--mut);display:flex;gap:12px;align-items:center;letter-spacing:.15em}
+.scrollcue i{display:block;width:1px;height:46px;background:linear-gradient(var(--b),transparent);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#top{position:relative}
+</style>
 
-        <article class="proj">
-          <div class="top"><h3>DocAgent</h3><span class="kind">LLM agent · structured extraction</span></div>
-          <div class="chips"><span>Python</span><span>Pydantic AI</span><span>FastAPI</span><span>PostgreSQL</span><span>pytest</span></div>
-          <ul>
-            <li>Built an LLM agent that uses tool calling and Pydantic structured outputs to extract and classify steps, roles and decision rules from business SOPs, with scoped tool access and bounded retries.</li>
-            <li>Built a labelled eval set with field-level scorers, compared prompts and models, ran error analysis and added confidence calibration to improve output quality. Served through FastAPI with pytest tests.</li>
-          </ul>
-          <!-- To add a repo link, replace the href below and remove the comment markers around the link. -->
-          <!-- <a class="ln" href="https://github.com/SUSMITA2612/REPO-NAME">View on GitHub →</a> -->
-        </article>
+<section id="about">
+  <div class="label rv">01 · About</div>
+  <h2 class="rv">I turn messy real-world workflows into <span class="g">reliable software</span>.</h2>
+  <div class="aboutgrid rv">
+    <p>I'm a third-year B.Tech Computer Science student at Delhi Technological University. I enjoy building across the stack — from cloud provisioning portals and real-time monitoring consoles to LLM agents that read business documents and pull out structured data.</p>
+    <p>My work leans on strong fundamentals (DSA, backend, databases) and a habit of testing and measuring what I build — Jest and pytest suites, CI pipelines, and evaluation harnesses for LLM output. I was part of a Top 5 team at the Smart India Hackathon 2025 Grand Finale.</p>
+  </div>
+</section>
+<style>
+.aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:34px;color:#b9b9c9;max-width:920px}
+@media(max-width:760px){.aboutgrid{grid-template-columns:1fr}}
+</style>
 
-        <article class="proj">
-          <div class="top"><h3>ProcessGraph</h3><span class="kind">RAG · knowledge graph</span></div>
-          <div class="chips"><span>Python</span><span>LangGraph</span><span>Neo4j</span><span>Cypher</span><span>PostgreSQL</span></div>
-          <ul>
-            <li>Built a LangGraph RAG pipeline over process workbooks that returns cited answers and links extracted steps into a Neo4j knowledge graph queried with Cypher.</li>
-            <li>Added an LLM-as-judge eval harness to track correctness and groundedness across prompt and model changes, with a review step to approve or reject outputs.</li>
-          </ul>
-        </article>
+<section id="work">
+  <div class="label rv">02 · Selected work</div>
+  <h2 class="rv" id="workh">Projects built for the <span class="g">SDE</span> lens.</h2>
+  <div class="grid" id="projects"></div>
+</section>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.card{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:28px;overflow:hidden;transition:transform .35s,border-color .35s,opacity .4s;display:flex;flex-direction:column;gap:14px}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.16),transparent 55%);opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-6px);border-color:#34344a}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.card .no{font:500 12px 'JetBrains Mono',monospace;color:var(--b)}
+.card h3{font-size:23px;line-height:1.2}
+.card .sub{font-size:13px;color:var(--mut);margin-top:-6px}
+.card ul{list-style:none;color:#b9b9c9;font-size:14.5px;display:grid;gap:8px}
+.card li{padding-left:18px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:var(--a)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:6px}
+.tag{font:400 11.5px 'JetBrains Mono',monospace;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:#a8a8ba}
+.badge{align-self:flex-start;font:500 11px 'JetBrains Mono',monospace;color:#050507;background:var(--grad);padding:3px 10px;border-radius:99px}
+</style>
 
-        <article class="proj">
-          <div class="top"><h3>AceDeploy</h3><span class="kind">Full-stack · cloud provisioning</span></div>
-          <div class="chips"><span>NestJS</span><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>Docker</span><span>GitHub Actions</span></div>
-          <ul>
-            <li>Built a self-service portal for multi-region provisioning of compute, Kubernetes and GPU instances, with JWT auth, role-based guards, validated DTOs and Swagger docs.</li>
-            <li>Containerised with Docker Compose and added Jest tests and a GitHub Actions CI pipeline for repeatable builds.</li>
-          </ul>
-        </article>
+<section id="stack">
+  <div class="label rv">03 · Stack</div>
+  <h2 class="rv">What I reach for <span class="g">most often</span>.</h2>
+  <div class="stackgrid">
+    <div class="rv"><h3 style="font-size:15px;color:var(--mut);font-weight:500;margin-bottom:14px" class="mono">TECH USED ACROSS THE PROJECTS ABOVE</h3><div id="bars"></div><p class="mono" style="font-size:11px;color:var(--mut);margin-top:14px">Counted from the projects shown for the selected perspective.</p></div>
+    <div class="rv" id="chips"></div>
+  </div>
+</section>
+<style>
+.stackgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
+@media(max-width:860px){.stackgrid{grid-template-columns:1fr;gap:40px}}
+.bar{display:grid;grid-template-columns:120px 1fr 28px;gap:12px;align-items:center;margin-bottom:11px;font-size:13px}
+.bar .t{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;background:var(--grad);border-radius:9px;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.bar em{font-style:normal;color:var(--mut);font-family:'JetBrains Mono',monospace;font-size:12px}
+.grp{margin-bottom:24px}
+.grp h4{font:500 12px 'JetBrains Mono',monospace;color:var(--b);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 14px;border:1px solid var(--line);border-radius:99px;font-size:13.5px;background:var(--bg2);transition:.25s;opacity:0;transform:scale(.9)}
+.chip.in{opacity:1;transform:none}
+.chip:hover{border-color:var(--a);color:#fff;transform:translateY(-2px)}
+</style>
 
-        <article class="proj">
-          <div class="top"><h3>Saksham</h3><span class="kind">Smart India Hackathon 2025 · Grand Finale</span></div>
-          <div class="chips"><span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>PWA</span><span>REST APIs</span></div>
-          <ul>
-            <li>Built a centralised web and mobile platform for real-time monitoring, verification and management of disaster-management training activities.</li>
-            <li>Part of a team selected among the top 5 at the SIH 2025 Grand Finale, solving a real-world problem for disaster-management training.</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
+<section id="journey">
+  <div class="label rv">04 · Journey</div>
+  <h2 class="rv">From school toppers to <span class="g">Grand Finale</span>.</h2>
+  <div class="tl" id="tl"></div>
+</section>
+<style>
+.tl{position:relative;padding-left:34px;max-width:860px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .prog{position:absolute;left:7px;top:6px;width:2px;height:0;background:var(--grad)}
+.ti{position:relative;margin-bottom:38px}
+.ti::before{content:"";position:absolute;left:-34px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:.5s}
+.ti.in::before{border-color:var(--b);box-shadow:0 0 18px rgba(34,211,238,.6)}
+.ti .yr{font:500 12px 'JetBrains Mono',monospace;color:var(--b)}
+.ti h3{font-size:21px;margin:4px 0 6px}
+.ti p,.ti li{color:#b9b9c9;font-size:15px}
+.ti ul{list-style:none;display:grid;gap:5px;margin-top:6px}
+.ti li::before{content:"→ ";color:var(--a)}
+</style>
 
-  <section id="skills">
-    <div class="sec">
-      <div class="rail"><b>02</b>Skills</div>
-      <div>
-        <h2>What I work with</h2>
-        <div class="skills">
-          <div><h3>LLMs &amp; AI</h3><p>LLM agents, tool calling, structured outputs, prompting, RAG, LLM evals, LLM-as-judge, Pydantic AI, LangGraph</p></div>
-          <div><h3>Backend &amp; data</h3><p>Python, FastAPI, REST APIs, SQL (PostgreSQL), Neo4j and Cypher, BigQuery, Node.js, Express.js, NestJS</p></div>
-          <div><h3>Tools</h3><p>Docker, GitHub Actions, Git, GitHub, pytest, Jest</p></div>
-          <div><h3>Languages</h3><p>Python, JavaScript, TypeScript, Java, C, C++, plus data structures and algorithms</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="wins">
+  <div class="label rv">05 · Recognition</div>
+  <h2 class="rv">Milestones that <span class="g">mattered</span>.</h2>
+  <div class="grid">
+    <div class="card rv"><span class="badge">SIH 2025</span><h3>Grand Finale · Top 5 team</h3><p style="color:#b9b9c9;font-size:14.5px">Selected among the top 5 teams at the Smart India Hackathon 2025 Grand Finale for “Saksham”, a real-time platform for monitoring and verifying disaster-management training.</p></div>
+    <div class="card rv"><span class="badge">JEE MAINS 2023</span><h3>Top 3.6% nationwide</h3><p style="color:#b9b9c9;font-size:14.5px">Ranked among the top 3.6% of over one million candidates.</p></div>
+    <div class="card rv"><span class="badge">SKILLOP</span><h3>Web Development Team</h3><p style="color:#b9b9c9;font-size:14.5px">Collaborated with developers to design and build responsive web applications; helped with debugging, testing and feature implementation.</p></div>
+  </div>
+</section>
 
-  <section id="background">
-    <div class="sec">
-      <div class="rail"><b>03</b>Background</div>
-      <div>
-        <h2>Experience and education</h2>
-
-        <div class="block">
-          <div class="row"><strong>Cyber Security Intern, CDAC Noida</strong><small>Jul 2024 – Aug 2024</small></div>
-          <ul class="plain">
-            <li>Virtual internship (Cyber Gyan) covering network security, ethical hacking, vulnerability assessment and secure communication.</li>
-            <li>Hands-on exercises in reconnaissance, vulnerability identification and risk analysis.</li>
-          </ul>
-        </div>
-
-        <div class="block">
-          <div class="row"><strong>Member, Web Development Team, SKILLOP</strong></div>
-          <ul class="plain">
-            <li>Built responsive web applications with other developers, and took part in debugging, testing and feature work.</li>
-          </ul>
-        </div>
-
-        <div class="block">
-          <div class="row"><strong>Achievements</strong></div>
-          <ul class="plain">
-            <li>Smart India Hackathon 2025 Grand Finale, top 5 team.</li>
-            <li>JEE Mains 2023, top 3.6% of over one million candidates.</li>
-          </ul>
-        </div>
-
-        <div class="block">
-          <div class="row"><strong>Education</strong></div>
-          <div class="edu" style="margin-top:8px">
-            <span>B.Tech CSE, Delhi Technological University</span><span class="m">2023–2027 · 8.3 CGPA</span>
-            <span>CBSE Class XII</span><span class="m">2021 · 90.4%</span>
-            <span>CBSE Class X</span><span class="m">2019 · 92.6%</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="sec">
-      <div class="rail"><b>04</b>Contact</div>
-      <div>
-        <h2>Let's talk</h2>
-        <p style="color:var(--muted);max-width:52ch;margin:0 0 20px">I'm looking for software and AI engineering internships. The fastest way to reach me is email.</p>
-        <a class="big" href="mailto:susmitam123456789@gmail.com">susmitam123456789@gmail.com</a>
-        <div class="links">
-          <a href="https://github.com/SUSMITA2612">GitHub</a>
-          <!-- To add LinkedIn, put your profile URL here: <a href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a> -->
-        </div>
-      </div>
-    </div>
-  </section>
-
-</div>
+<section id="contact" style="padding-bottom:140px">
+  <div class="label rv">06 · Contact</div>
+  <h2 class="rv">Let's build something <span class="g">useful</span>.</h2>
+  <p class="rv" style="color:#b9b9c9;max-width:560px;margin-bottom:28px">Open to internships and collaborations in software engineering and applied AI. The quickest way to reach me is email or LinkedIn.</p>
+  <div class="rv cta">
+    <a class="btn" href="https://www.linkedin.com/in/susmita-mandal03" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <button class="btn ghost" id="copy">susmitam123456789@gmail.com — copy</button>
+  </div>
+  <p class="mono rv" style="font-size:12px;color:var(--mut);margin-top:16px">Also: susmitamandal_23cs424@dtu.ac.in (college)</p>
+</section>
+<style>
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;background:var(--grad);color:#050507;font:700 15px 'Space Grotesk',sans-serif;padding:14px 26px;border-radius:99px;border:0;cursor:pointer;transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #34344a;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:13px}
+footer{position:relative;z-index:1;text-align:center;color:var(--mut);font:400 12px 'JetBrains Mono',monospace;padding:30px;border-top:1px solid var(--line)}
+</style>
 </main>
+<footer>© 2026 Susmita Mandal · Delhi, India</footer>
 
-<footer>
-  <div class="wrap">Susmita Mandal · Delhi, India</div>
-</footer>
+<script>
+(function(){
+var P={
+sde:{h:'Projects built for the <span class="g">SDE</span> lens.',t:'Full-stack builder crafting cloud platforms, monitoring consoles and real-time web apps with Next.js, NestJS and PostgreSQL.'},
+ml:{h:'Projects built for the <span class="g">ML / AI</span> lens.',t:'Applied AI engineer building LLM agents, RAG pipelines and knowledge graphs — with evals that prove they work.'}
+};
+var PROJ=[
+{n:'AceDeploy',s:'Self-service cloud infrastructure provisioning portal',v:['sde','ml'],tech:['Next.js','NestJS','TypeScript','PostgreSQL','Docker','Jest'],b:['Full-stack portal for multi-region provisioning of compute, Kubernetes and GPU instances, with real-time cost estimation and lifecycle management.','JWT auth, role-based guards, validated DTOs and Swagger docs; Jest tests, Docker Compose and GitHub Actions CI.']},
+{n:'CloudGuard',s:'Polyglot managed-hosting SLA & telemetry monitor',v:['sde'],tech:['NestJS','Next.js','Python','TypeScript','REST APIs','Jest'],b:['Real-time monitoring platform: Python telemetry agent, NestJS ingestion and SLA alerting engine, Next.js operations console.','Authenticated ingestion of CPU, memory and latency metrics across multi-tenant hosts, with automatic SLA-breach alerts and an incident triage dashboard.']},
+{n:'DocAgent',s:'LLM agent for structured extraction from business documents',v:['ml'],tech:['Python','Pydantic AI','FastAPI','PostgreSQL','pytest'],b:['LLM agent using tool calling and Pydantic structured outputs to extract and classify steps, roles and decision rules from SOPs, with scoped tool access and bounded retries.','Labelled eval set with field-level scorers, prompt and model comparison, error analysis and confidence calibration; served via FastAPI.']},
+{n:'ProcessGraph',s:'RAG & knowledge graph over process documents',v:['ml'],tech:['Python','LangGraph','Neo4j','Cypher','PostgreSQL'],b:['LangGraph RAG pipeline over process workbooks with cited answers, linking extracted steps into a Neo4j knowledge graph queried with Cypher.','LLM-as-judge eval harness tracking correctness and groundedness across prompt and model changes, plus a human review step to approve or reject outputs.']},
+{n:'Security Internship Labs',s:'Cyber Gyan Virtual Internship · CDAC Noida',v:['sde','ml'],badge:'Jul–Aug 2024',tech:['Reconnaissance','Vulnerability assessment','Risk analysis','Digital forensics','Network security'],b:['Hands-on exercises in reconnaissance, vulnerability identification and risk analysis across network security and ethical-hacking modules.','Built practical understanding of cyber threats, secure communication and defensive security practices.']},
+{n:'Saksham',s:'Training management & verification system',v:['sde','ml'],badge:'SIH 2025 · Top 5',tech:['React.js','Node.js','Express.js','MongoDB','PWA','REST APIs'],b:['Centralized web and mobile platform for real-time monitoring, verification and management of disaster-management training activities.','Part of a team selected among the Top 5 at the Smart India Hackathon 2025 Grand Finale.']}
+];
+var STACK={
+sde:[['Languages',['C','C++','Java','Python','JavaScript','TypeScript']],['Frameworks & Web',['React.js','Next.js','Node.js','Express.js','NestJS','HTML','CSS','Tailwind CSS','Bootstrap','REST APIs']],['Tools & Cloud',['Git','GitHub','Docker','GitHub Actions','Jest','BigQuery','DSA']]],
+ml:[['LLMs & AI',['LLM agents','Tool calling','Structured outputs','Prompting','RAG','LLM evals','Pydantic AI','LangGraph']],['Languages & Backend',['Python','SQL (PostgreSQL)','JavaScript','Java','C','C++','FastAPI','REST APIs','Node.js','Neo4j','BigQuery']],['Tooling',['Docker','GitHub Actions','Git','GitHub','pytest','DSA']]]
+};
+var JOURNEY=[
+['2018 – 2019','CBSE Class X · 92.6%','Govt. Sarvodaya Kanya Vidyalaya, Janakpuri.'],
+['2020 – 2021','CBSE Class XII · 90.4%','Govt. Sarvodaya Kanya Vidyalaya, Janakpuri.'],
+['2023','JEE Mains · Top 3.6%','Ranked among the top 3.6% of over one million candidates, then joined Delhi Technological University.'],
+['Jul – Aug 2024','Cyber Security Intern · Cyber Gyan Virtual Internship, CDAC Noida',['Network security, ethical hacking, vulnerability assessment and secure communication.','Hands-on reconnaissance, vulnerability identification and risk analysis.','Practical grounding in cyber threats, digital forensics and defensive security.']],
+['2025','Smart India Hackathon · Grand Finale','Top 5 team for Saksham, a disaster-management training platform.'],
+['2023 – 2027','B.Tech Computer Science · 8.3 CGPA','Delhi Technological University, Delhi.']
+];
+var cur='sde',reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches,still=reduce;
+var $=function(s){return document.querySelector(s)};
 
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+
+function renderProjects(){
+  var list=PROJ.filter(function(p){return p.v.indexOf(cur)>-1});
+  $('#projects').innerHTML=list.map(function(p,i){
+    return '<article class="card rv"><span class="no">0'+(i+1)+'</span>'+(p.badge?'<span class="badge">'+p.badge+'</span>':'')+'<h3>'+p.n+'</h3><div class="sub">'+p.s+'</div><ul>'+p.b.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="tags">'+p.tech.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</div></article>';
+  }).join('');
+  document.querySelectorAll('#projects .card').forEach(function(c){
+    c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+    obs.observe(c);
+  });
+  var cnt={};list.forEach(function(p){p.tech.forEach(function(t){cnt[t]=(cnt[t]||0)+1})});
+  var arr=Object.keys(cnt).map(function(k){return[k,cnt[k]]}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0])}).slice(0,9);
+  var max=arr[0][1];
+  $('#bars').innerHTML=arr.map(function(a){return '<div class="bar"><span>'+esc(a[0])+'</span><div class="t"><i data-w="'+(a[1]/max*100)+'"></i></div><em>'+a[1]+'</em></div>'}).join('');
+  setTimeout(function(){document.querySelectorAll('#bars i').forEach(function(i){i.style.width=i.dataset.w+'%'})},60);
+}
+function renderStack(){
+  $('#chips').innerHTML=STACK[cur].map(function(g){return '<div class="grp"><h4>'+g[0]+'</h4><div class="chips">'+g[1].map(function(c){return '<span class="chip">'+esc(c)+'</span>'}).join('')+'</div></div>'}).join('');
+  document.querySelectorAll('.chip').forEach(function(c,i){setTimeout(function(){c.classList.add('in')},still?0:40*i)});
+}
+var typeTimer;
+function setTag(){
+  var el=$('#tagline'),txt=P[cur].t;clearInterval(typeTimer);
+  if(still){el.textContent=txt;return}
+  el.textContent='';var i=0;typeTimer=setInterval(function(){el.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(typeTimer)},16);
+}
+function setP(p){
+  cur=p;
+  document.querySelectorAll('.ptab').forEach(function(b){var on=b.dataset.p===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  $('#workh').innerHTML=P[p].h;
+  setTag();renderProjects();renderStack();
+}
+
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:.12});
+
+// timeline
+$('#tl').innerHTML='<div class="prog" id="prog"></div>'+JOURNEY.map(function(j){
+  var body=Array.isArray(j[2])?'<ul>'+j[2].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<p>'+esc(j[2])+'</p>';
+  return '<div class="ti rv"><div class="yr">'+j[0]+'</div><h3>'+esc(j[1])+'</h3>'+body+'</div>';
+}).join('');
+function tlProg(){var t=$('#tl'),r=t.getBoundingClientRect(),h=window.innerHeight;var p=Math.min(1,Math.max(0,(h*.6-r.top)/r.height));$('#prog').style.height=(p*(r.height-12))+'px'}
+addEventListener('scroll',tlProg,{passive:true});tlProg();
+
+// counters
+function runCounters(){
+  document.querySelectorAll('.cnt').forEach(function(el){
+    var to=parseFloat(el.dataset.to),dec=+el.dataset.dec||0;
+    if(still){el.textContent=to.toFixed(dec);return}
+    var s=performance.now(),d=1600;
+    (function f(n){var k=Math.min(1,(n-s)/d),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(f)})(s);
+  });
+}
+
+// perspective buttons
+document.querySelectorAll('.ptab').forEach(function(b){b.addEventListener('click',function(){setP(b.dataset.p)})});
+
+// motion toggle
+var mb=$('#motion');
+function setMotion(off){still=off||reduce;document.body.classList.toggle('nomotion',off);mb.textContent=off?'MOTION OFF':'MOTION ON';mb.setAttribute('aria-pressed',off)}
+mb.addEventListener('click',function(){setMotion(!document.body.classList.contains('nomotion'))});
+
+// copy email
+$('#copy').addEventListener('click',function(){
+  var b=this,t=b.textContent;
+  try{navigator.clipboard.writeText('susmitam123456789@gmail.com').then(function(){b.textContent='copied ✓';setTimeout(function(){b.textContent=t},1800)},function(){b.textContent='select & copy the address above'})}catch(e){b.textContent='select & copy the address above'}
+});
+
+// cursor glow
+var g=$('#glow');
+addEventListener('pointermove',function(e){g.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'},{passive:true});
+
+// network background
+var cv=$('#net'),cx=cv.getContext('2d'),W,H,pts=[],mouse={x:-999,y:-999};
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;var n=Math.min(90,Math.floor(W*H/18000));pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35})}
+addEventListener('resize',size);addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY},{passive:true});
+function draw(){
+  cx.clearRect(0,0,W,H);
+  var move=!document.body.classList.contains('nomotion')&&!reduce;
+  for(var i=0;i<pts.length;i++){
+    var p=pts[i];
+    if(move){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+    cx.fillStyle='rgba(139,92,246,.8)';cx.beginPath();cx.arc(p.x,p.y,1.6,0,6.3);cx.fill();
+    for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;if(d<14000){cx.strokeStyle='rgba(139,92,246,'+(.28*(1-d/14000))+')';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+    var mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;
+    if(md<22000){cx.strokeStyle='rgba(34,211,238,'+(.5*(1-md/22000))+')';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mouse.x,mouse.y);cx.stroke()}
+  }
+  requestAnimationFrame(draw);
+}
+size();draw();
+
+document.querySelectorAll('.rv').forEach(function(e){obs.observe(e)});
+setP('sde');runCounters();
+})();
+</script>
 </body>
 </html>
